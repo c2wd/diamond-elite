@@ -459,9 +459,6 @@ em{font-style:normal}
 .hero--slim .hero__title{font-size:clamp(3rem,calc((100vw - 2 * var(--gut)) / 12),7rem);white-space:normal}
 .hero--slim .hero__title .line{display:inline-block;vertical-align:top;margin:0 .16em 0 0}
 .hero--slim .line--front{margin-top:0}
-.authpage__alt{max-width:520px;margin:22px auto 0;text-align:center}
-.authpage__alt a{color:var(--mute);text-decoration:underline;text-underline-offset:4px}
-.authpage__alt a:hover{color:var(--lime)}
 
 /* ---------- nav account link ---------- */
 .nav__acct{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;padding:0!important;border:1px solid var(--line);border-radius:50%;transition:border-color .3s,color .3s}
@@ -469,35 +466,29 @@ em{font-style:normal}
 .nav__acct:hover,.nav__acct.is-current{border-color:var(--lime);color:var(--lime)}
 .nav__acct span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- login / sign up (light card, as in the reference) ---------- */
-.authpage{padding:clamp(12px,2vw,24px) var(--gut) clamp(60px,8vw,100px)}
-.authcard{max-width:520px;margin-inline:auto;background:#fff;color:var(--ink);border:1px solid #c5d0dd;border-radius:18px;padding:clamp(24px,4vw,40px);box-shadow:0 40px 80px -30px rgba(0,137,251,.35)}
-.authtabs{display:flex;justify-content:center;margin:0 0 26px}
-.authtabs button{padding:10px 30px;font-size:1rem;color:#4d5c72;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
-.authtabs button:hover{color:var(--ink)}
-.authtabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--lime)}
-.authtabs button:focus-visible{outline:3px solid rgba(0,137,251,.45);outline-offset:2px;border-radius:6px}
-.authcard__title{font-family:var(--display);font-weight:900;text-transform:uppercase;text-align:center;font-size:clamp(2.2rem,5vw,3rem);line-height:.95}
-.authcard__sub{text-align:center;color:#4d5c72;margin:12px 0 28px}
-.af{margin-bottom:18px}
-.af-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.af label{display:block;font-size:.88rem;font-weight:600;margin-bottom:8px}
-.af .req{color:#c0262d;font-weight:600}
-.af input{width:100%;padding:13px 15px;border:1px solid #7f90a6;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s}
-.af input::placeholder{color:#66758a}
-.af input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 3px rgba(0,137,251,.3)}
-.af input[aria-invalid=true]{border-color:#c0262d;box-shadow:0 0 0 3px rgba(192,38,45,.18)}
-.af__help{margin-top:6px;font-size:.82rem;color:#4d5c72}
-.authcard__err{min-height:1.3em;color:#b3202a;font-size:.9rem;margin:2px 0 12px}
-.authbtn{width:100%;padding:14px;border-radius:8px;background:var(--lime);color:var(--ink);font-weight:700;font-size:1rem;transition:filter .2s}
-.authbtn:hover{filter:brightness(1.1)}
-.authbtn:disabled{opacity:.7;cursor:progress}
-.authbtn:focus-visible{outline:3px solid rgba(7,8,13,.55);outline-offset:2px}
-.authcard__alt{text-align:center;margin-top:22px}
-.authcard__alt a,.authcard__note a{color:#0057b8;text-decoration:underline;text-underline-offset:3px}
-.authcard__note{margin-top:14px;font-size:.88rem;color:#3a4a60;background:#eef4fb;border-radius:8px;padding:12px 14px}
-.authcard__note[hidden]{display:none}
-.authcard__demo{margin-top:26px;padding-top:18px;border-top:1px solid #dde4ec;text-align:center;font-size:.8rem;color:#4d5c72}
+/* ---------- login / sign up ---------- */
+.authpage{max-width:1500px;margin-inline:auto;padding:clamp(120px,13vw,170px) var(--gut) clamp(60px,8vw,110px)}
+.auth__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,120px);align-items:start}
+.auth__intro{position:sticky;top:130px}
+.auth__title{margin:18px 0 20px;max-width:9ch;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88;font-size:clamp(3.4rem,7.4vw,7.6rem)}
+.auth__sub{max-width:34ch;color:var(--mute);font-size:clamp(1.05rem,1.4vw,1.3rem)}
+.auth__perks{display:grid;gap:12px;margin:34px 0}
+.auth__perks li{display:flex;align-items:center;gap:12px}
+.auth__perks li::before{content:"◆";flex:none;color:var(--lime);font-size:.6em}
+.auth__skip{color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+.auth__skip:hover{color:var(--lime)}
+.auth__panel{max-width:600px;width:100%}
+.authtabs{display:flex;gap:10px;margin-bottom:34px}
+.authtabs .chip[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:600}
+.authtabs .chip:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.auth__panel .form fieldset{margin-bottom:30px}
+.field input[aria-invalid=true]{border-color:var(--fire)}
+.field__help{margin-top:8px;color:var(--mute);font-size:.82rem}
+.auth__alt{margin-top:22px}
+.auth__alt a,.auth__note a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.auth__note{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(14,16,23,.8);color:var(--mute);font-size:.9rem}
+.auth__note[hidden]{display:none}
+.auth__demo{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:.8rem}
 .authcard__noscript{text-align:center;color:var(--mute);margin-top:20px}
 
 /* ---------- account page ---------- */
@@ -567,6 +558,7 @@ em{font-style:normal}
 .footer h4{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px;opacity:.88}
 .footer p{font-weight:500}
 .footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer p{overflow-wrap:anywhere}
 .footer__brand{display:inline-block}
 .footer__logo{display:block;height:clamp(40px,3.6vw,56px);width:auto}
 .footer__legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;font-size:.8rem;opacity:.92}
@@ -590,6 +582,11 @@ em{font-style:normal}
   .summary{position:static;max-width:520px}
 }
 @media (max-width:900px){
+  .auth__grid{grid-template-columns:1fr}
+  .auth__perks{display:none}
+  .auth__intro{position:static}
+  .auth__title{max-width:none}
+  .authpage{padding-top:112px}
   .acct__grid{grid-template-columns:1fr}
   .acct__profile{position:static}
   .contact__grid,.faqs__grid{grid-template-columns:1fr}
@@ -610,6 +607,7 @@ em{font-style:normal}
   .footer__grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
+  .footer__grid{grid-template-columns:1fr}
   .posts{grid-template-columns:1fr}
   .divisions .div__card{padding:16px}
   .divisions .div__card b{font-size:1.8rem}

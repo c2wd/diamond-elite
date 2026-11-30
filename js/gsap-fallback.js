@@ -45,6 +45,7 @@
 
   window.gsap = {
     registerPlugin() {},
+    config() {},
     globalTimeline: { timeScale() {} },
     quickTo: () => () => {},
     set() {},
