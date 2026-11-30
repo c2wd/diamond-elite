@@ -11,6 +11,12 @@
   const DIV = { '6u': '6U', '8u': '8U', '10u': '10U', '12u': '12U', '14u': '14U', hs: 'HS Girls' };
   const gamesEl = $('#games');
 
+  /* ---------------- ACCOUNT LINK (label follows the demo session) ---------------- */
+  try {
+    const ses = JSON.parse(localStorage.getItem('de.session.v1') || 'null');
+    if (ses && ses.email) $$('.nav__acct').forEach(a => { a.href = 'account.html'; a.setAttribute('aria-label', 'My account'); const t = $('span', a); if (t) t.textContent = 'My account'; });
+  } catch (e) { /* storage unavailable */ }
+
   /* ---------------- CURSOR ---------------- */
   if (fine) {
     const cur = $('#cursor'), dot = $('span', cur);
