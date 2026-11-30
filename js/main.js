@@ -6,6 +6,7 @@
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+  gsap.config({ nullTargetWarn: false });
   if (RM) gsap.globalTimeline.timeScale(60);
 
   const DIV = { '6u': '6U', '8u': '8U', '10u': '10U', '12u': '12U', '14u': '14U', hs: 'HS Girls' };

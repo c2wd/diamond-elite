@@ -49,78 +49,58 @@
 
 <main id="top">
 
-<!-- PAGE HERO -->
-<section class="hero hero--page hero--compact hero--slim">
-  <div class="hero__meta">
-    <span class="pill"><i class="dot"></i> Parent portal</span>
-    <span class="hero__est">Register and manage your players</span>
-  </div>
-
-  <h1 class="hero__title" aria-label="Parent portal">
-    <span class="line line--back"><span class="chars" data-chars>Parent</span></span>
-    <span class="line line--front"><span class="chars" data-chars>Portal.</span></span>
-  </h1>
-
-</section>
-
 <!-- LOGIN / SIGN UP (front-end demo: accounts are saved in this browser only until the registration system is connected) -->
-<section class="authpage section">
-  <div class="authcard" id="authCard">
-    <div class="authtabs" role="tablist" aria-label="Account">
-      <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin" data-cursor>Log in</button>
-      <button type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" tabindex="-1" data-cursor>Sign up</button>
+<section class="authpage">
+  <div class="auth__grid">
+    <div class="auth__intro">
+      <p class="eyebrow" data-reveal><i>Parent portal</i></p>
+      <h1 class="auth__title" id="authTitle" data-reveal>Welcome back</h1>
+      <p class="auth__sub" id="authSub" data-reveal>Log in to manage your players.</p>
+      <ul class="auth__perks" data-reveal>
+        <li>Save each player's details once</li>
+        <li>Register for a season in a click</li>
+        <li>Update sizes, positions and notes anytime</li>
+      </ul>
+      <a class="auth__skip" href="registration.html" data-cursor data-reveal>Continue to registration without an account <span aria-hidden="true">→</span></a>
     </div>
 
-    <div role="tabpanel" id="panelLogin" aria-labelledby="tabLogin">
-      <h2 class="authcard__title">Welcome back</h2>
-      <p class="authcard__sub">Log in to manage your players.</p>
-      <form id="loginForm" novalidate>
-        <div class="af">
-          <label for="lEmail">Email or Username</label>
-          <input id="lEmail" name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-        </div>
-        <div class="af">
-          <label for="lPass">Password</label>
-          <input id="lPass" name="password" type="password" autocomplete="current-password" required>
-        </div>
-        <p class="authcard__err" id="loginErr" role="alert"></p>
-        <button type="submit" class="authbtn">Log In</button>
-        <p class="authcard__alt"><a href="#" id="lostPw">Lost your password?</a></p>
-        <p class="authcard__note" id="lostMsg" hidden>Password reset isn't available yet. Email <a href="mailto:diamondelite2026@gmail.com">diamondelite2026@gmail.com</a> and we'll help.</p>
-      </form>
-    </div>
+    <div class="auth__panel" id="authCard" data-reveal>
+      <div class="authtabs" role="tablist" aria-label="Account">
+        <button type="button" class="chip" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin" data-cursor>Log in</button>
+        <button type="button" class="chip" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" tabindex="-1" data-cursor>Sign up</button>
+      </div>
 
-    <div role="tabpanel" id="panelSignup" aria-labelledby="tabSignup" hidden>
-      <h2 class="authcard__title">Create an account</h2>
-      <p class="authcard__sub">Create a parent/guardian account to register your players.</p>
-      <form id="signupForm" novalidate>
-        <div class="af-row">
-          <div class="af">
-            <label for="sFirst">First name <b class="req" aria-hidden="true">*</b></label>
-            <input id="sFirst" name="first" type="text" placeholder="John" autocomplete="given-name" required>
-          </div>
-          <div class="af">
-            <label for="sLast">Last name</label>
-            <input id="sLast" name="last" type="text" placeholder="Doe" autocomplete="family-name">
-          </div>
-        </div>
-        <div class="af">
-          <label for="sEmail">Email <b class="req" aria-hidden="true">*</b></label>
-          <input id="sEmail" name="email" type="email" placeholder="Enter your email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
-        </div>
-        <div class="af">
-          <label for="sPass">Password <b class="req" aria-hidden="true">*</b></label>
-          <input id="sPass" name="password" type="password" placeholder="Create a password" autocomplete="new-password" minlength="8" aria-describedby="sPassHelp" required>
-          <p class="af__help" id="sPassHelp">At least 8 characters.</p>
-        </div>
-        <p class="authcard__err" id="signupErr" role="alert"></p>
-        <button type="submit" class="authbtn">Sign up</button>
-      </form>
-    </div>
+      <div role="tabpanel" id="panelLogin" aria-labelledby="tabLogin">
+        <form class="form" id="loginForm" novalidate>
+          <fieldset class="fields">
+            <legend>Log in to your account</legend>
+            <div class="field field--full"><input id="lEmail" name="email" type="text" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="lEmail">Email or username</label></div>
+            <div class="field field--full"><input id="lPass" name="password" type="password" placeholder=" " autocomplete="current-password" required><label for="lPass">Password</label></div>
+          </fieldset>
+          <button type="submit" class="btn btn--lime btn--xl" data-magnetic data-cursor="Go">Log in <span>→</span></button>
+          <p class="form__err" id="loginErr" role="alert"></p>
+          <p class="auth__alt"><a href="#" id="lostPw">Lost your password?</a></p>
+          <p class="auth__note" id="lostMsg" hidden>Password reset isn't available yet. Email <a href="mailto:diamondelite2026@gmail.com">diamondelite2026@gmail.com</a> and we'll help.</p>
+        </form>
+      </div>
 
-    <p class="authcard__demo">Demo mode: accounts are saved only in this browser for now. Nothing is sent to Diamond Elite.</p>
+      <div role="tabpanel" id="panelSignup" aria-labelledby="tabSignup" hidden>
+        <form class="form" id="signupForm" novalidate>
+          <fieldset class="fields">
+            <legend>Create your account</legend>
+            <div class="field"><input id="sFirst" name="first" placeholder=" " autocomplete="given-name" required><label for="sFirst">First name</label></div>
+            <div class="field"><input id="sLast" name="last" placeholder=" " autocomplete="family-name"><label for="sLast">Last name (optional)</label></div>
+            <div class="field field--full"><input id="sEmail" name="email" type="email" placeholder=" " autocomplete="email" autocapitalize="none" spellcheck="false" required><label for="sEmail">Email</label></div>
+            <div class="field field--full"><input id="sPass" name="password" type="password" placeholder=" " autocomplete="new-password" minlength="8" aria-describedby="sPassHelp" required><label for="sPass">Password</label><p class="field__help" id="sPassHelp">At least 8 characters.</p></div>
+          </fieldset>
+          <button type="submit" class="btn btn--lime btn--xl" data-magnetic data-cursor="Go">Sign up <span>→</span></button>
+          <p class="form__err" id="signupErr" role="alert"></p>
+        </form>
+      </div>
+
+      <p class="auth__demo">Demo mode: accounts are saved only in this browser for now. Nothing is sent to Diamond Elite.</p>
+    </div>
   </div>
-  <p class="authpage__alt"><a href="registration.html" data-cursor>Continue to registration without an account <span aria-hidden="true">→</span></a></p>
   <noscript><p class="authcard__noscript">JavaScript is required to log in or create an account.</p></noscript>
 </section>
 </main>

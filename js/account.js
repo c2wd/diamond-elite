@@ -101,7 +101,7 @@
   const suggest = a => a <= 6 ? '6u' : a <= 8 ? '8u' : a <= 10 ? '10u' : a <= 12 ? '12u' : a <= 14 ? '14u' : 'hs';
   const fmtDate = dob => new Date(dob + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  const busy = (btn, on, label) => { btn.disabled = on; if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || 'One moment…'; } else if (btn.dataset.label) btn.textContent = btn.dataset.label; };
+  const busy = (btn, on, label) => { btn.disabled = on; if (on) { btn.dataset.html = btn.innerHTML; btn.textContent = label || 'One moment…'; } else if (btn.dataset.html) btn.innerHTML = btn.dataset.html; };
   const nextUrl = () => { const n = new URLSearchParams(location.search).get('next'); return n && /^[a-z-]+\.html(\?[\w=&%-]*)?$/i.test(n) ? n : null; };
   const fullName = p => [p.first, p.last].filter(Boolean).join(' ');
 
@@ -111,7 +111,9 @@
     if (DE.current()) { location.replace(nextUrl() || 'account.html'); return; }
     const tabs = { login: $('#tabLogin'), signup: $('#tabSignup') };
     const panels = { login: $('#panelLogin'), signup: $('#panelSignup') };
+    const COPY = { login: ['Welcome back', 'Log in to manage your players.'], signup: ['Create an account', 'Create a parent/guardian account to register your players.'] };
     const show = (which, focus) => {
+      $('#authTitle').textContent = COPY[which][0]; $('#authSub').textContent = COPY[which][1];
       Object.keys(tabs).forEach(k => {
         const on = k === which;
         tabs[k].setAttribute('aria-selected', on); tabs[k].tabIndex = on ? 0 : -1; panels[k].hidden = !on;
@@ -136,7 +138,7 @@
 
     $('#loginForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const f = e.target, err = $('#loginErr'), btn = $('.authbtn', f);
+      const f = e.target, err = $('#loginErr'), btn = $('button[type=submit]', f);
       const email = $('#lEmail').value, pw = $('#lPass').value;
       err.textContent = '';
       const bad = [$('#lEmail'), $('#lPass')].filter(i => !i.value.trim());
@@ -151,7 +153,7 @@
 
     $('#signupForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const f = e.target, err = $('#signupErr'), btn = $('.authbtn', f);
+      const f = e.target, err = $('#signupErr'), btn = $('button[type=submit]', f);
       const first = $('#sFirst'), last = $('#sLast'), email = $('#sEmail'), pw = $('#sPass');
       err.textContent = '';
       const bad = [];
