@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in — Diamond Elite Youth Flag Football</title>
+<meta name="description" content="Log in or create a Diamond Elite parent account to manage your players and register them for a season.">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<noscript><style>.loader{display:none}.hero__meta,[data-hero-fade]{opacity:1}</style></noscript>
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <img class="loader__gem" src="assets/favicon.svg" alt="">
+    <div class="loader__count"><span id="loaderNum">0</span><i>%</i></div>
+    <p>Lacing up the cleats</p>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <a href="index.html" class="logo" aria-label="Diamond Elite — home" data-cursor>
+    <img src="assets/DianmondElite_Logo.svg" alt="Diamond Elite">
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="index.html#about" data-cursor>The Club</a>
+    <a href="index.html#programs" data-cursor>Programs</a>
+    <a href="schedule.html" data-cursor>Schedule</a>
+    <a href="roster.html" data-cursor>Roster</a>
+    <a href="awards.html" data-cursor>Awards</a>
+    <a href="news.html" data-cursor>News</a>
+    <a href="contact.html" data-cursor>Contact</a>
+    <a href="registration.html" class="nav__cta" data-cursor>Register <span>→</span></a>
+    <a href="login.html" class="nav__acct is-current" aria-current="page" aria-label="Log in or create an account" data-cursor><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Log in</span></a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="top">
+
+<!-- PAGE HERO -->
+<section class="hero hero--page hero--compact hero--slim">
+  <div class="hero__meta">
+    <span class="pill"><i class="dot"></i> Parent portal</span>
+    <span class="hero__est">Register and manage your players</span>
+  </div>
+
+  <h1 class="hero__title" aria-label="Parent portal">
+    <span class="line line--back"><span class="chars" data-chars>Parent</span></span>
+    <span class="line line--front"><span class="chars" data-chars>Portal.</span></span>
+  </h1>
+
+</section>
+
+<!-- LOGIN / SIGN UP (front-end demo: accounts are saved in this browser only until the registration system is connected) -->
+<section class="authpage section">
+  <div class="authcard" id="authCard">
+    <div class="authtabs" role="tablist" aria-label="Account">
+      <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin" data-cursor>Log in</button>
+      <button type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" tabindex="-1" data-cursor>Sign up</button>
+    </div>
+
+    <div role="tabpanel" id="panelLogin" aria-labelledby="tabLogin">
+      <h2 class="authcard__title">Welcome back</h2>
+      <p class="authcard__sub">Log in to manage your players.</p>
+      <form id="loginForm" novalidate>
+        <div class="af">
+          <label for="lEmail">Email or Username</label>
+          <input id="lEmail" name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="af">
+          <label for="lPass">Password</label>
+          <input id="lPass" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="authcard__err" id="loginErr" role="alert"></p>
+        <button type="submit" class="authbtn">Log In</button>
+        <p class="authcard__alt"><a href="#" id="lostPw">Lost your password?</a></p>
+        <p class="authcard__note" id="lostMsg" hidden>Password reset isn't available yet. Email <a href="mailto:diamondelite2026@gmail.com">diamondelite2026@gmail.com</a> and we'll help.</p>
+      </form>
+    </div>
+
+    <div role="tabpanel" id="panelSignup" aria-labelledby="tabSignup" hidden>
+      <h2 class="authcard__title">Create an account</h2>
+      <p class="authcard__sub">Create a parent/guardian account to register your players.</p>
+      <form id="signupForm" novalidate>
+        <div class="af-row">
+          <div class="af">
+            <label for="sFirst">First name <b class="req" aria-hidden="true">*</b></label>
+            <input id="sFirst" name="first" type="text" placeholder="John" autocomplete="given-name" required>
+          </div>
+          <div class="af">
+            <label for="sLast">Last name</label>
+            <input id="sLast" name="last" type="text" placeholder="Doe" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="af">
+          <label for="sEmail">Email <b class="req" aria-hidden="true">*</b></label>
+          <input id="sEmail" name="email" type="email" placeholder="Enter your email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="af">
+          <label for="sPass">Password <b class="req" aria-hidden="true">*</b></label>
+          <input id="sPass" name="password" type="password" placeholder="Create a password" autocomplete="new-password" minlength="8" aria-describedby="sPassHelp" required>
+          <p class="af__help" id="sPassHelp">At least 8 characters.</p>
+        </div>
+        <p class="authcard__err" id="signupErr" role="alert"></p>
+        <button type="submit" class="authbtn">Sign up</button>
+      </form>
+    </div>
+
+    <p class="authcard__demo">Demo mode: accounts are saved only in this browser for now. Nothing is sent to Diamond Elite.</p>
+  </div>
+  <p class="authpage__alt"><a href="registration.html" data-cursor>Continue to registration without an account <span aria-hidden="true">→</span></a></p>
+  <noscript><p class="authcard__noscript">JavaScript is required to log in or create an account.</p></noscript>
+</section>
+</main>
+
+<!-- SPONSORS -->
+<section class="sponsors" aria-label="Our sponsors">
+  <div class="sponsors__marquee">
+    <div class="sponsors__track">
+      <!-- LOOP: one <li><img></li> per sponsor logo (use black/one-colour logos, ~52px tall).
+           The six logos are listed twice per row so the marquee always fills wide screens;
+           the second <ul> is an identical copy that makes the loop seamless. -->
+      <ul class="sponsors__row">
+        <li><img src="assets/sponsors/sponsor-1.svg" alt="Harbor Coffee Co." height="52"></li>
+        <li><img src="assets/sponsors/sponsor-2.svg" alt="Riverside Hardware" height="52"></li>
+        <li><img src="assets/sponsors/sponsor-3.svg" alt="Marigold Dental" height="52"></li>
+        <li><img src="assets/sponsors/sponsor-4.svg" alt="Summit Auto Group" height="52"></li>
+        <li><img src="assets/sponsors/sponsor-5.svg" alt="Bayfront Fitness" height="52"></li>
+        <li><img src="assets/sponsors/sponsor-6.svg" alt="Keystone Credit Union" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-1.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-2.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-3.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-4.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-5.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-6.svg" alt="" height="52"></li>
+      </ul>
+      <ul class="sponsors__row">
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-1.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-2.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-3.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-4.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-5.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-6.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-1.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-2.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-3.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-4.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-5.svg" alt="" height="52"></li>
+        <li aria-hidden="true"><img src="assets/sponsors/sponsor-6.svg" alt="" height="52"></li>
+      </ul>
+      <!-- /LOOP -->
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__big" data-footer-big>
+      <span>We got</span>
+      <span class="o">next.</span>
+    </div>
+    <div class="footer__grid">
+      <div>
+        <a href="index.html" class="footer__brand" aria-label="Diamond Elite — home" data-cursor><img class="footer__logo" src="assets/DianmondElite_Logo_black.svg" alt="Diamond Elite"></a>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <p><a href="mailto:diamondelite2026@gmail.com" data-cursor>diamondelite2026@gmail.com</a><br><a href="#" data-cursor>(555) 014-2027</a></p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <p><a href="#" data-cursor>Facebook</a> · <a href="#" data-cursor>Instagram</a> · <a href="#" data-cursor>TikTok</a> · <a href="#" data-cursor>YouTube</a></p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <p><a href="index.html#about" data-cursor>Club</a> · <a href="index.html#programs" data-cursor>Programs</a> · <a href="schedule.html" data-cursor>Schedule</a> · <a href="roster.html" data-cursor>Roster</a> · <a href="awards.html" data-cursor>Awards</a> · <a href="news.html" data-cursor>News</a> · <a href="contact.html" data-cursor>Contact</a> · <a href="registration.html" data-cursor>Register</a></p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© 2027 Diamond Elite Youth Flag Football.</span>
+      <a href="#top" data-cursor>Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="js/gsap-fallback.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>
