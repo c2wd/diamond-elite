@@ -123,7 +123,28 @@
   }
 
   // footer giant type
-  gsap.from('[data-footer-big] span', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.footer', start: 'top 75%', once: true } });
+  // footer: curtain reveal when the whole footer fits on screen (CSS in html.reveal-footer), otherwise a normal footer
+  const footer = $('.footer');
+  if (footer) {
+    const root = document.documentElement;
+    const measure = () => {
+      root.classList.remove('reveal-footer');
+      const h = footer.offsetHeight;
+      root.style.setProperty('--footer-h', h + 'px');
+      root.classList.toggle('reveal-footer', h <= innerHeight);
+      ScrollTrigger.refresh();
+    };
+    let t; const later = () => { clearTimeout(t); t = setTimeout(measure, 150); };
+    measure();
+    addEventListener('resize', later);
+    addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    // a footer link reached by keyboard while the footer is still covered: scroll down to uncover it
+    footer.addEventListener('focusin', () => { if (root.classList.contains('reveal-footer')) scrollTo({ top: document.documentElement.scrollHeight, behavior: RM ? 'auto' : 'smooth' }); });
+  }
+  // the big footer words rise in as the footer starts to be uncovered
+  gsap.from('[data-footer-big] span', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12,
+    scrollTrigger: { trigger: '.site', start: () => 'bottom bottom-=' + Math.round(Math.min(footer ? footer.offsetHeight : 0, innerHeight) * .15), once: true } });
 
   /* ---------------- MARQUEE ---------------- */
   const mq = $('#marqueeTrack');

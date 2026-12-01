@@ -35,7 +35,7 @@ em{font-style:normal}
 /* loader */
 .loader{position:fixed;inset:0;z-index:300;background:var(--ink);display:grid;place-items:center;color:var(--lime)}
 .loader__inner{text-align:center}
-.loader__gem{width:74px;animation:spin 3s linear infinite;display:block;margin:0 auto 18px}
+.loader__gem{width:clamp(120px,14vw,190px);height:auto;animation:spin 3s linear infinite;display:block;margin:0 auto 22px}
 @keyframes spin{to{transform:rotateY(360deg)}}
 .loader__count{font-family:var(--display);font-weight:900;font-size:clamp(5rem,16vw,11rem);line-height:.9;letter-spacing:-.02em}
 .loader__count i{font-style:normal;font-size:.35em;margin-left:.1em;opacity:.6}
@@ -540,18 +540,18 @@ em{font-style:normal}
 .regfill__manage{margin-left:auto}
 
 /* sponsors */
-.sponsors{position:relative;z-index:2;background:#fff;color:var(--ink);padding:clamp(40px,6vw,72px) 0;overflow:hidden}
+.sponsors{position:sticky;bottom:0;z-index:40;background:#fff;color:var(--ink);padding:clamp(10px,1.4vw,16px) 0;border-top:1px solid #dfe4ea;overflow:hidden}
 .sponsors__marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.sponsors__track{display:flex;width:max-content;animation:sponsors 60s linear infinite;will-change:transform}
+.sponsors__track{display:flex;width:max-content;animation:sponsors 42s linear infinite;will-change:transform}
 .sponsors__marquee:hover .sponsors__track{animation-play-state:paused}
 .sponsors__row{display:flex;align-items:center;flex:none}
-.sponsors__row li{flex:none;padding-inline:clamp(28px,4vw,64px)}
-.sponsors__row img{display:block;height:clamp(34px,4vw,52px);width:auto}
+.sponsors__row li{flex:none;padding-inline:clamp(24px,3vw,48px)}
+.sponsors__row img{display:block;height:clamp(26px,3vw,36px);width:auto}
 @keyframes sponsors{to{transform:translateX(-50%)}}
 
 /* footer */
-.footer{position:relative;z-index:2;background:var(--lime);color:var(--ink);padding:clamp(70px,10vw,140px) 0 26px;overflow:hidden}
-.footer__big{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(4.4rem,17vw,19rem);line-height:.8;letter-spacing:-.02em;margin-bottom:clamp(40px,6vw,90px)}
+.footer{position:relative;z-index:2;background:var(--lime);color:var(--ink);padding:clamp(56px,9vh,120px) 0 26px;overflow:hidden}
+.footer__big{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(4.4rem,min(17vw,24vh),19rem);line-height:.8;letter-spacing:-.02em;margin-bottom:clamp(28px,5vh,70px)}
 .footer__big span{display:block;overflow:visible}
 .footer__big .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .footer__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:2px solid var(--ink);padding-top:28px}
@@ -561,7 +561,12 @@ em{font-style:normal}
 .footer p{overflow-wrap:anywhere}
 .footer__brand{display:inline-block}
 .footer__logo{display:block;height:clamp(40px,3.6vw,56px);width:auto}
-.footer__legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;font-size:.8rem;opacity:.92}
+/* curtain reveal: the footer sits fixed behind the page, which slides up to uncover it.
+   Switched on by js/main.js only when the whole footer fits on screen. */
+html.reveal-footer .footer{position:fixed;left:0;right:0;bottom:0;z-index:1}
+html.reveal-footer .site{position:relative;z-index:2;display:flex;flex-direction:column;min-height:calc(100svh - var(--footer-h,0px));margin-bottom:var(--footer-h,0px);background:var(--ink)}
+html.reveal-footer .site>main{flex:1 0 auto}
+.footer__legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,6vh,60px);font-size:.8rem;opacity:.92}
 
 /* responsive */
 @media (min-width:1101px) and (max-width:1280px){
@@ -607,6 +612,10 @@ em{font-style:normal}
   .footer__grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
+  .footer{padding-top:clamp(40px,7vh,56px)}
+  .footer__grid{gap:18px;padding-top:20px}
+  .footer__logo{height:38px}
+  .footer__legal{margin-top:26px}
   .footer__grid{grid-template-columns:1fr}
   .posts{grid-template-columns:1fr}
   .divisions .div__card{padding:16px}
